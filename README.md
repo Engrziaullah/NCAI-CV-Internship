@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧠 NCAI Computer Vision Internship
+# **🧠 NCAI Computer Vision Internship**
 
 **Applied Computer Vision Research & Deployment**
 *National Center of Artificial Intelligence (NCAI) — UET Peshawar*
