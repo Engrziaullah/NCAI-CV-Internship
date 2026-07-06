@@ -1,0 +1,8 @@
+path: c:\Users\ZiaUllah\Desktop\NCAi ( cv) work\Project-01\Task-01\Yolodataset_detect
+train: images/train
+val: images/val
+
+names:
+  0: broken_road
+  1: normal_road
+  2: open_manhole

@@ -1,0 +1,39 @@
+# ================================
+# Task 01 - Road Condition Classification
+# Requirements
+# ================================
+
+# Core Deep Learning
+tensorflow>=2.15.0
+keras>=2.15.0
+
+# Object Detection (YOLOv8)
+ultralytics>=8.1.0
+
+# Computer Vision & Image Processing
+opencv-python>=4.9.0
+Pillow>=10.2.0
+
+# Data Handling
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Web Application
+Flask>=3.0.0
+Werkzeug>=3.0.0
+
+# Model Evaluation
+scikit-learn>=1.4.0
+
+# Jupyter Environment
+jupyter>=1.0.0
+notebook>=7.1.0
+ipykernel>=6.29.0
+
+# Utilities
+tqdm>=4.66.0
+PyYAML>=6.0.1
