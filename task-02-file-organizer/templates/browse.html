@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Browsing — {{ current_path }}{% endblock %}
+{% block content %}
+
+  <div class="breadcrumb">
+    {% for crumb in crumbs %}
+      {% if not loop.last %}
+        <a href="{{ url_for('browse', path=crumb.path) }}">{{ crumb.name }}</a>
+        <span class="sep">/</span>
+      {% else %}
+        <span>{{ crumb.name }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <h1 class="page-title">{{ crumbs[-1].name }}</h1>
+
+  <form class="folder-rename-form" action="{{ url_for('rename_folder_route') }}" method="post">
+    <input type="hidden" name="current_path" value="{{ current_path }}">
+    <span class="folder-rename-label">This folder:</span>
+    <input
+      class="entry-input folder-rename-input"
+      type="text"
+      name="current_folder_new_name"
+      value="{{ crumbs[-1].name }}"
+    >
+    <button class="btn btn-ghost" type="submit">Rename folder</button>
+  </form>
+
+  <p class="page-subtitle">{{ entries|length }} item(s) here. Edit any name below, then apply — files pick up the next tag in sequence automatically.</p>
+
+  {% if entries %}
+    <form action="{{ url_for('apply') }}" method="post">
+      <input type="hidden" name="current_path" value="{{ current_path }}">
+
+      <div class="entry-card">
+        {% for entry in entries %}
+          <div class="entry-row">
+            <div class="entry-icon {{ 'folder' if entry.is_dir else 'file' }}">
+              {{ '📁' if entry.is_dir else '📄' }}
+            </div>
+
+            <div class="entry-main">
+              <div class="entry-current-name">was: {{ entry.name }}</div>
+              <input
+                class="entry-input"
+                type="text"
+                name="new_name"
+                value="{{ entry.name }}"
+              >
+              <input type="hidden" name="original_name" value="{{ entry.name }}">
+              <input type="hidden" name="is_dir" value="{{ '1' if entry.is_dir else '0' }}">
+            </div>
+
+            {% if entry.is_dir %}
+              <input type="hidden" name="tag_choice" value="">
+            {% else %}
+              <select
+                name="tag_choice"
+                class="tag-select tag-chip {{ entry.preview_tag_class }}"
+                onchange="this.className = 'tag-select tag-chip hr' + this.value.replace(/\D/g, '');"
+              >
+                {% for t in tags %}
+                  <option value="{{ t }}" {% if t == entry.preview_tag %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+              </select>
+            {% endif %}
+
+            {% if entry.is_dir %}
+              <a class="open-link" href="{{ url_for('browse', path=entry.path) }}">Open →</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn btn-primary" type="submit">Apply renames & tags</button>
+        {% if parent_path %}
+          <a class="btn btn-ghost" href="{{ url_for('browse', path=parent_path) }}">← Back up a level</a>
+        {% endif %}
+      </div>
+      <p class="hint">Folders are renamed only — no tag. Each file's tag defaults to the next one in sequence, but you can pick a different one from its dropdown before applying.</p>
+    </form>
+  {% else %}
+    <p class="hint">This folder is empty.</p>
+  {% endif %}
+
+{% endblock %}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}file-organizer{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-eyebrow">Lab Notebook</span>
+        <span class="brand-title">file-organizer</span>
+      </div>
+      <a class="new-project-btn" href="{{ url_for('index') }}">+ New folder</a>
+
+      <div>
+        <div class="sidebar-section-label">History</div>
+        <div class="history-list">
+          {% if history %}
+            {% for entry in history %}
+              <a class="history-card" href="{{ url_for('browse', path=entry.folder_path) }}">
+                <div class="history-card-title">{{ entry.folder_name }}</div>
+                <div class="history-card-meta">
+                  <span>{{ entry.timestamp }}</span>
+                  <span>{{ entry.count }} item(s)</span>
+                </div>
+                <div class="history-dots">
+                  {% for c in entry.changes[:8] %}
+                    {% if c.tag %}<span class="dot {{ c.tag_class }}"></span>{% endif %}
+                  {% endfor %}
+                </div>
+              </a>
+            {% endfor %}
+          {% else %}
+            <div class="history-empty">No sessions yet — scan a folder to get started.</div>
+          {% endif %}
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Session log — {{ entry.folder_name }}{% endblock %}
+{% block content %}
+
+  <h1 class="page-title">{{ entry.folder_name }}</h1>
+  <p class="page-subtitle">
+    {{ entry.timestamp }} · {{ entry.count }} item(s) renamed<br>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px;">{{ entry.folder_path }}</span>
+  </p>
+
+  <div class="detail-list">
+    {% for c in entry.changes %}
+      <div class="detail-row">
+        <span class="detail-old">{{ c.old }}</span>
+        <span class="detail-arrow">→</span>
+        <span class="detail-new">{{ c.new }}</span>
+        {% if c.tag %}<span class="tag-chip {{ c.tag_class }}">{{ c.tag }}</span>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="actions-bar">
+    <a class="btn btn-primary" href="{{ url_for('browse', path=entry.folder_path) }}">Open this folder</a>
+    <a class="btn btn-ghost" href="{{ url_for('index') }}">← Back to start</a>
+  </div>
+
+{% endblock %}

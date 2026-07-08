@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}file-organizer — Start{% endblock %}
+{% block content %}
+  <h1 class="page-title">Label a new batch</h1>
+  <p class="page-subtitle">
+    Point this at a folder of samples or files. You'll get to rename each item,
+    and files are automatically tagged in sequence — hr4, hr8, hr24, hr48.
+  </p>
+
+  <form class="path-form" action="{{ url_for('scan') }}" method="post">
+    <input
+      type="text"
+      name="folder_path"
+      placeholder="C:\Users\you\Desktop\Ai-class  (or paste any folder path)"
+      autofocus
+    >
+    <button class="btn btn-primary" type="submit">Scan folder</button>
+  </form>
+
+  <p class="hint">Tip: paste the path with or without quotes — both work.</p>
+{% endblock %}
