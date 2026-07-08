@@ -1,4 +1,4 @@
-# 🛣️ Task 01 — Road Condition Classification & Segmentation
+# **Task 01 — Road Condition Classification & Segmentation**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.9%2B-blue?style=for-the-badge&logo=python&logoColor=white" />
