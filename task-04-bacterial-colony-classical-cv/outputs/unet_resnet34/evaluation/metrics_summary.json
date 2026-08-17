@@ -1,0 +1,74 @@
+{
+  "run_dir": "models/unet_resnet34",
+  "split": "test",
+  "n_images": 6,
+  "arch": "unet",
+  "encoder": "resnet34",
+  "trained_epochs": 25,
+  "overall": {
+    "iou": 0.23425014049765713,
+    "dice": 0.3338956901194092,
+    "precision": 0.3013805693491869,
+    "recall": 0.6661462412499494,
+    "f1": 0.4006748281432911,
+    "pixel_accuracy": 0.6345165019132653
+  },
+  "confusion_matrix": [
+    [
+      631176,
+      3520,
+      55153,
+      159233,
+      180139,
+      11753
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      475,
+      0,
+      33095,
+      0,
+      0,
+      188
+    ],
+    [
+      598,
+      0,
+      2,
+      48087,
+      0,
+      0
+    ],
+    [
+      4529,
+      2,
+      7,
+      0,
+      51742,
+      12129
+    ],
+    [
+      2710,
+      178,
+      0,
+      0,
+      9508,
+      0
+    ]
+  ],
+  "class_names": [
+    "background",
+    "Enterobacter aerogenes",
+    "Escherichia coli",
+    "Proteus spp.",
+    "Pseudomonas aeruginosa",
+    "Salmonella spp."
+  ]
+}
