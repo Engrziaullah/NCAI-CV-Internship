@@ -152,8 +152,8 @@ NCAI-CV-Internship/
 │   ├── models/                              # gitignored — trained checkpoints
 │   └── README.md
 │
-├── task-04-bacterial-colony-classical-cv/   # Classical CV counterpart to Task 03 — texture/color
-│   │                                         # feature engineering + Random Forest, no deep learning
+├── task-04-bacterial-colony-classical-algorithm/  # Classical CV counterpart to Task 03 — texture/color
+│   │                                               # feature engineering + Random Forest, no deep learning
 │   ├── data/
 │   ├── src/
 │   ├── notebooks/

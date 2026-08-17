@@ -20,7 +20,7 @@ jupyter notebook notebooks/bacterial_colony_classical_cv.ipynb
 ## Structure
 
 ```
-Task-04-bacterial-colony-classical-cv/
+task-04-bacterial-colony-classical-algorithm/
 ├── requirements.txt          # no PyTorch needed - opencv, scikit-image, scikit-learn, etc.
 ├── data/
 │   ├── raw/                  # Roboflow export (same dataset as Task-03)
